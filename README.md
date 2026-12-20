@@ -1,252 +1,410 @@
 # FinTrace
+### AI-Powered Financial Fraud Intelligence & Investigation Platform
 
-**Privacy-First AI Financial Fraud Intelligence and Investigation Platform**
+<p align="center">
+  <strong>Detect. Investigate. Explain.</strong>
+</p>
 
-FinTrace is a **dataset-independent**, locally operated financial fraud intelligence and investigation platform. It combines canonical schema mapping, supervised and unsupervised ML fraud detection, memory-bounded graph intelligence, SHAP explainability, transparent composite risk scoring, case management, PDF report export, and a loopback-only local Investigation Assistant.
+<p align="center">
+  A privacy-first, dataset-independent platform combining Machine Learning, Graph Intelligence and Explainable AI to identify suspicious financial transactions and support fraud investigations.
+</p>
 
-> **Deployment Status:** Prepared for local execution and container builds. Not yet publicly deployed.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" alt="Python 3.11"/>
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" alt="FastAPI"/>
+  <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react" alt="React"/>
+  <img src="https://img.shields.io/badge/Machine%20Learning-Enabled-orange" alt="Machine Learning"/>
+  <img src="https://img.shields.io/badge/Explainable%20AI-SHAP-purple" alt="Explainable AI"/>
+</p>
 
 ---
+
+## Project Overview
+
+Financial fraud is becoming increasingly complex, with suspicious activities often distributed across multiple transactions, accounts and interconnected networks.
+
+Traditional fraud detection systems frequently depend on fixed schemas, predefined rules and isolated transaction-level analysis. These approaches can struggle when datasets change or fraud patterns become more sophisticated.
+
+**FinTrace** addresses this challenge through an integrated fraud intelligence and investigation platform.
+
+It combines:
+
+- Machine Learning for transaction-level risk prediction.
+- Unsupervised learning for anomaly detection.
+- Graph intelligence for identifying suspicious account relationships.
+- Explainable AI for understanding model predictions.
+- Interactive investigation tools for analysts.
+
+FinTrace is designed to adapt to different financial transaction datasets through automatic schema inspection and configurable field mapping.
 
 ## Problem Statement
 
-Financial fraud investigation teams face three recurring challenges:
-1. **Schema rigidity:** Fraud tools are often hardcoded to one bank or dataset format, breaking when applied to new transaction exports.
-2. **Opaque black-box scores:** Investigators receive unexplained alert scores or uncalibrated heuristics presented as "fraud probabilities," making triage and auditability difficult.
-3. **Privacy constraints:** Sensitive transaction records cannot be sent to external third-party cloud LLM APIs.
+Financial institutions face several challenges:
 
----
+1. Financial transaction datasets have different schemas and structures.
+2. Traditional rule-based systems can miss complex suspicious patterns.
+3. Fraud activities can involve multiple interconnected accounts.
+4. Machine Learning predictions are difficult to trust without explanations.
+5. Investigators need a unified platform to analyse transactions, accounts and relationships.
 
-## Solution Overview
+## Our Solution
 
-FinTrace provides an end-to-end investigation workspace where investigators can upload arbitrary transaction datasets (CSV, TSV, Parquet, JSON, JSONL), review and confirm automatically suggested canonical column mappings, train or run dataset-compatible ML models, inspect account relationship networks, review SHAP feature attributions and graph evidence, manage investigation cases, export PDF reports, and query a local-only Investigation Assistant.
+FinTrace provides a unified intelligence dashboard that transforms raw financial transaction datasets into actionable investigation insights.
 
----
+Users can upload transaction datasets, automatically inspect their structure, map fields, validate data, train compatible models and run fraud analysis.
+
+The platform combines transaction-level ML predictions with graph-based suspicious activity indicators and explainability to support evidence-driven investigations.
 
 ## Key Features
 
-- **Dataset-Independent Ingestion & Adaptability:** Automatic schema inspection and dataset-specific suggested mappings requiring explicit user confirmation (`confirmed: true`), persisted per dataset, with configurable negative amounts, currency/unit tracking, and graph coverage eligibility checks (default `50%`).
-- **Leakage-Safe ML Lifecycle:** Excludes target labels, rule flags, post-transaction balances, monotonic time indices (`time_step`, `day_index`), and intra-step-ambiguous account history. Supports supervised (`LogisticRegression`, `RandomForest`, `HistGradientBoosting`, `Dummy`) and unsupervised (`IsolationForest`, `RobustZScoreBaseline`) training, model monitoring/drift indicators, and strict separation between raw scores, calibrated probabilities, and heuristic scores.
-- **Scalable Graph Intelligence & Interactive Account Network:** Vectorized account-level features and bounded directed traversal graphs (`max_nodes`, `max_edges`, `max_cycle_depth`) with an interactive **Account Network** embedded on the Dashboard (zoom, pan, node drag, search, risk/amount/type/group filters, directional edges, fullscreen, and dynamic node/edge details).
-- **Explainable AI & Transparent Composite Scoring:** SHAP `TreeExplainer`/`LinearExplainer` attributions paired with family-max + noisy-OR deduplicated graph heuristics to compute a transparent `0–100` triage score (explicitly labeled as a heuristic, not a probability).
-- **Investigation Workflow, Cases & PDF Export:** Prioritized Fraud Alerts, Transaction Investigation with chronological account timelines, Investigation Case Management (`Open`, `Under Review`, `Confirmed Fraud`, `False Positive`, `Closed`), and downloadable fintech-style PDF investigation reports.
-- **Local Investigation Assistant:** Strictly loopback-only Ollama integration (`127.0.0.1:11434`) with transparent deterministic evidence-based fallback when Ollama is offline.
-- **Local Auth & Dataset Isolation:** Salted `scrypt` password hashing, SHA-256-hashed session tokens, owner-based dataset isolation, upload size/type limits, path traversal protection, and restricted CORS.
+### 1. Dataset-Independent Processing
 
----
+- Supports CSV, TSV, Parquet, JSON and JSONL uploads.
+- Automatic schema inspection.
+- Suggested field mappings.
+- Custom JSON mapping configuration.
+- Dataset validation and preprocessing.
+- Feature engineering and canonical transaction representation.
+- Persistent dataset-specific configurations.
 
-## Technology Stack
+### 2. Machine Learning Intelligence
 
-- **Backend:** Python 3.11, FastAPI, Uvicorn, Pydantic Settings, `python-multipart`
-- **Data / ML / Graph / XAI:** NumPy, Pandas, PyArrow, Matplotlib, scikit-learn, joblib, SHAP
-- **Local AI (Optional):** Ollama (loopback `http://127.0.0.1:11434`, recommended `llama3.2:3b` or `qwen2.5:3b`)
-- **Frontend:** React 19 (JavaScript/JSX), Vite 6, custom glassmorphism dark-navy CSS & SVG visualizations
-- **Testing:** pytest, httpx, FastAPI `TestClient`
+FinTrace supports multiple supervised and unsupervised approaches.
 
----
+**Supervised models**
+- Logistic Regression
+- Random Forest
+- HistGradientBoosting
+- Dummy baseline
+
+**Unsupervised models**
+- Isolation Forest
+- Robust Z-Score baseline
+
+Evaluation metrics include:
+
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- PR-AUC
+- Confusion Matrix
+- Optional probability calibration
+
+The platform supports model training and analysis workflows for uploaded datasets.
+
+### 3. Graph Intelligence
+
+FinTrace analyses relationships between accounts and transactions to identify potentially suspicious network behaviour.
+
+Graph indicators include:
+
+- High-frequency transfers
+- Unusually high transaction volume
+- High counterparty connectivity
+- Concentrated transaction flow
+- Potential circular flow
+- Unusual connected groups
+
+The interactive account network supports:
+
+- Zoom and pan
+- Node dragging
+- Account search
+- Node filtering
+- Suspicious edge highlighting
+- Cluster exploration
+- Account detail inspection
+- Focus and fullscreen modes
+
+Graph indicators are investigative signals, not automatic proof of fraud.
+
+### 4. Explainable AI
+
+FinTrace integrates SHAP-based explanations to help investigators understand model predictions.
+
+Capabilities include:
+
+- Feature contribution analysis
+- Prediction explanations
+- Risk breakdown
+- Transaction-level investigation insights
+- Graph evidence alongside ML evidence
+
+### 5. Fraud Investigation Dashboard
+
+The dashboard provides:
+
+- Total transaction statistics
+- Risk distribution
+- Model status
+- Suspicious activity indicators
+- Priority alerts
+- Dataset selection
+- Interactive account network
+
+### 6. Alerts and Transaction Investigation
+
+Investigators can:
+
+- Browse prioritised alerts.
+- Filter and paginate alert records.
+- Inspect transaction-level details.
+- View ML prediction information.
+- Review anomaly metrics.
+- Explore SHAP explanations.
+- Examine graph evidence.
+
+### 7. Investigation Assistant
+
+An optional investigation assistant helps users explore evidence and ask questions about selected datasets.
+
+It supports local Ollama integration when available.
+
+When Ollama is unavailable, FinTrace provides a deterministic evidence-based fallback. The fallback is clearly identified and is not presented as an LLM-generated response.
+
+### 8. Security and Privacy
+
+- Password hashing using salted scrypt.
+- Opaque session tokens.
+- Dataset ownership and access isolation.
+- Upload validation.
+- Path traversal protection.
+- Controlled local AI integration.
+- Environment-based configuration.
 
 ## System Architecture
 
-```text
-Raw Dataset (CSV / TSV / Parquet / JSON / JSONL)
-          │
-          ▼
-Dataset Adaptability Layer (backend/app/data_processing/)
-  • Schema inspector & dataset-specific mapping suggestions (confirmation required)
-  • Explicit adapters (PaySimAdapter, GenericConfigAdapter, registry)
-  • Canonical schema, leakage quarantine & non-destructive cleaning
-          │
-          ├──► ML Engine (backend/app/ml_engine/)
-          │      • FeatureContract, atomic chronological splits
-          │      • Supervised & Unsupervised training + FeatureContract validation
-          │      • Disjoint calibration & raw-score vs. probability separation
-          │
-          └──► Graph Intelligence Engine (backend/app/graph_engine/)
-                 • Vectorized account-level features across valid edges
-                 • Bounded directed graph, BFS neighborhoods, cycle/group detectors
-                 • Explainable heuristic indicators (never auto-labels fraud)
-          │
-          ▼
-Explainability & Risk Scoring (backend/app/explainability/)
-  • SHAP feature attributions + graph evidence linking
-  • Anti-double-counting composite triage score (0–100 uncalibrated heuristic)
-          │
-          ▼
-Investigation Assistant (backend/app/ai_assistant/)
-  • Loopback-only Ollama client + deterministic evidence fallback
-  • Read-only grounded retrieval & prompt-injection refusals
-          │
-          ▼
-Protected FastAPI Backend (/api/v1) ◄──► React + Vite Dashboard (127.0.0.1:5173)
+```mermaid
+flowchart TD
+    A[Financial Transaction Dataset] --> B[Dataset Upload]
+    B --> C[Schema Inspection]
+    C --> D[Field Mapping]
+    D --> E[Validation and Preprocessing]
+    E --> F[Feature Engineering]
+
+    F --> G[Machine Learning Engine]
+    F --> H[Graph Intelligence Engine]
+
+    G --> I[Risk Prediction]
+    G --> J[SHAP Explainability]
+    H --> K[Account Network Analysis]
+
+    I --> L[Investigation Engine]
+    J --> L
+    K --> L
+
+    L --> M[FastAPI Backend]
+    M --> N[React Dashboard]
+
+    N --> O[Alerts]
+    N --> P[Transaction Investigation]
+    N --> Q[Interactive Account Network]
+    N --> R[Investigation Assistant]
 ```
 
----
+## Technology Stack
 
-## ML & Graph Intelligence Workflow
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | Python, FastAPI |
+| Machine Learning | Scikit-learn |
+| Explainable AI | SHAP |
+| Graph Intelligence | NetworkX |
+| Data Processing | Pandas, NumPy |
+| Local AI | Ollama |
+| API Communication | REST API |
+| Containerisation | Docker |
+| Version Control | Git, GitHub |
 
-1. **Upload & Inspect:** Upload CSV/TSV/Parquet/JSON/JSONL; the backend computes a SHA-256 checksum, profiles columns, and suggests a canonical mapping.
-2. **Confirm & Validate:** Review and confirm the mapping (`confirmed: true`), validate types/labels/graph coverage, and inspect dataset capabilities.
-3. **Train / Load Model:** Automatically train a dataset-compatible supervised or unsupervised model (or skip ML with `Model=None` for graph-only triage).
-4. **Analyze & Score:** Run bounded background analysis (`Phase 2 -> Phase 4 -> Phase 3 -> Phase 5`) on a consistent dataset slice.
-5. **Investigate:** Triage prioritized alerts, explore the interactive account network, inspect SHAP drivers and chronological timelines, record case notes, export PDF reports, and query the Investigation Assistant.
+## Application Workflow
 
----
+1. **Upload:** The investigator uploads a financial transaction dataset.
+2. **Inspect:** FinTrace examines the dataset schema and available fields.
+3. **Map:** The system suggests mappings to its canonical transaction schema.
+4. **Validate:** Data quality and compatibility are checked.
+5. **Train:** Compatible ML models are trained using the selected dataset.
+6. **Analyse:** Transaction-level predictions and graph indicators are generated.
+7. **Investigate:** Analysts inspect alerts, transactions and account relationships.
+8. **Explain:** Model and graph evidence help investigators understand suspicious activity.
 
-## Dataset Adaptability
+## Project Presentation
 
-FinTrace is not hardcoded to PaySim. Every dataset is mapped to a canonical transaction schema (`transaction_id`, `timestamp` / `time_step`, `origin_account_id`, `destination_account_id`, `amount`, `transaction_type`, `fraud_label`, plus optional balances and extra features).
-- **Supervised mode** activates when a valid binary fraud label is present.
-- **Unsupervised mode** (`IsolationForest` / `RobustZScoreBaseline`) activates when labels are unavailable, clearly reporting anomaly scores rather than fraud probabilities.
-- **Graph-only mode** operates whenever origin and destination account IDs meet minimum non-null coverage (`50%` default).
+**FinTrace – Hackathon Presentation**
 
----
+[View Project PPT on Google Drive](https://drive.google.com/file/d/1rGVsa_Trc2nDur9B-Z38tQowBpaZJmDs/view?usp=drivesdk)
 
-## Explainability & Investigation Workflow
+## Screenshots
 
-- **ML Explainability:** Uses SHAP (`TreeExplainer` / `LinearExplainer`) to show top positive/negative feature drivers; reports an honest unavailable state when unsupported.
-- **Graph Explainability:** Links each indicator (`high_frequency_transfers`, `unusually_high_volume`, `high_counterparty_connectivity`, `concentrated_transaction_flow`, `circular_transaction_pattern`, `unusual_connected_group`) to exact account IDs, thresholds, and transaction references.
-- **Composite Triage Score:** Combines ML and graph evidence transparently without double-counting correlated graph signals, and never labels heuristic scores as probabilities.
+Add actual application screenshots here after deployment.
 
----
+Suggested screenshots:
 
-## Visual Artifacts (EDA Charts)
+- Login page
+- Main dashboard
+- Interactive account network
+- Dataset upload and mapping
+- Alerts page
+- Transaction investigation
+- SHAP explanation
+- Investigation Assistant
 
-Exploratory data analysis charts generated from PaySim exploration (`analysis/eda.py`) are stored under `analysis/charts/`:
+Example:
 
-- `analysis/charts/01_class_imbalance_log.png` — Fraud vs. legitimate class imbalance (log scale)
-- `analysis/charts/02_type_volume.png` — Transaction volume by payment type
-- `analysis/charts/03_amount_distribution_density.png` — Transaction amount density distribution
-- `analysis/charts/04_balance_leakage_diagnostic.png` — Post-transaction balance leakage diagnostic
+```markdown
+![FinTrace Dashboard](screenshots/dashboard.png)
+![Account Network](screenshots/account-network.png)
+![Investigation Page](screenshots/investigation.png)
+```
 
-*(Interactive UI screenshots are not committed to the repository; start the local frontend to view all screens.)*
+## Installation and Local Setup
 
----
+### Prerequisites
 
-## Installation & Local Setup (macOS / Apple Silicon M4)
+- Python 3.11
+- Node.js and npm
+- Git
 
-### 1. Backend Environment
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sanjaysivakumar18/FinTrace.git
+cd FinTrace
+```
+
+### 2. Set up the backend
 
 ```bash
 cd backend
+
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements-explainability.txt -r requirements-dev.txt
-cp .env.example .env
+
+pip install -r requirements.txt
 ```
 
-### 2. Frontend Setup
+Configure environment variables using the provided `.env.example` template.
+
+### 3. Start the backend
+
+Use the backend entry point and startup command documented in the project configuration.
+
+The API is expected to be available locally at:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 4. Set up the frontend
+
+Open another terminal:
 
 ```bash
 cd frontend
+
 npm install
-```
-
-### 3. Run Locally
-
-**Terminal 1 — Backend:**
-```bash
-cd backend
-source .venv/bin/activate
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
-```
-
-**Terminal 2 — Frontend:**
-```bash
-cd frontend
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173/`.
+Open the local frontend URL printed by Vite, typically:
 
-### 4. Enable Local Ollama (Optional)
+```text
+http://127.0.0.1:5173
+```
+
+## Docker Deployment
+
+The project includes Docker deployment configuration.
+
+After configuring the required production environment variables and persistent storage, use:
 
 ```bash
-brew install ollama
-ollama serve
-ollama pull llama3.2:3b
+docker compose build
+docker compose up -d
 ```
-Set `OLLAMA_MODEL=llama3.2:3b` in `backend/.env` (keep `OLLAMA_BASE_URL=http://127.0.0.1:11434`). When Ollama is offline, FinTrace automatically uses deterministic evidence-based assistance.
 
----
+Check service status:
 
-## Docker Deployment Instructions
+```bash
+docker compose ps
+```
 
-1. **Backend (`backend/Dockerfile`):**
-   ```bash
-   docker build -f backend/Dockerfile -t fintrace-backend .
-   docker run -p 8000:8000 \
-     -e APP_ENV=production \
-     -e SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')" \
-     -e CORS_ORIGINS="https://your-frontend.example.com" \
-     fintrace-backend
-   ```
-2. **Frontend (`frontend/Dockerfile`):**
-   ```bash
-   docker build -f frontend/Dockerfile \
-     --build-arg VITE_API_BASE_URL="https://your-backend.example.com" \
-     -t fintrace-frontend .
-   docker run -p 8080:80 fintrace-frontend
-   ```
+View logs:
 
----
+```bash
+docker compose logs -f
+```
 
-## API Documentation (`/api/v1`)
+Stop services:
 
-Interactive OpenAPI documentation is available in `development` mode at `http://127.0.0.1:8000/docs` (disabled in `production`).
+```bash
+docker compose down
+```
 
-- **Public:** `GET /api/v1/health`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`
-- **Authenticated (`Authorization: Bearer <token>`):**
-  - `GET /api/v1/auth/me`, `GET /api/v1/status`
-  - `POST /api/v1/datasets/upload`, `GET /api/v1/datasets`, `GET /api/v1/datasets/{dataset_id}`, `DELETE /api/v1/datasets/{dataset_id}`
-  - `POST /api/v1/datasets/{dataset_id}/validate`, `POST /api/v1/datasets/{dataset_id}/analyze`
-  - `GET /api/v1/jobs`, `GET /api/v1/jobs/{job_id}`
-  - `POST /api/v1/datasets/{dataset_id}/train`, `POST /api/v1/datasets/{dataset_id}/predict`, `GET /api/v1/datasets/{dataset_id}/monitoring`
-  - `GET /api/v1/datasets/{dataset_id}/graph/summary`, `GET /api/v1/datasets/{dataset_id}/graph/network`, `GET /api/v1/datasets/{dataset_id}/graph/accounts/{account_id}`
-  - `GET /api/v1/datasets/{dataset_id}/investigations`, `GET /api/v1/datasets/{dataset_id}/investigations/{transaction_ref}`, `GET /api/v1/datasets/{dataset_id}/investigations/{transaction_ref}/report.pdf`
-  - `GET /api/v1/datasets/{dataset_id}/accounts/{account_id}/timeline`
-  - `GET /api/v1/datasets/{dataset_id}/cases`, `POST /api/v1/datasets/{dataset_id}/cases`, `PATCH /api/v1/datasets/{dataset_id}/cases/{case_id}`
-  - `GET /api/v1/datasets/{dataset_id}/dashboard/summary`, `GET /api/v1/datasets/{dataset_id}/alerts`
-  - `GET /api/v1/assistant/status`, `POST /api/v1/datasets/{dataset_id}/assistant/query`
+Refer to the deployment configuration and `.env.example` for the required settings.
 
----
+## Hackathon Judge Access
 
-## Hackathon Demo Credentials
+**Demo login credentials**
 
-For hackathon judging and local evaluation only (`ENABLE_DEMO_MODE=true`, `role=investigator`, isolated workspace with a preloaded synthetic demo dataset):
+| Field | Value |
+|---|---|
+| Username | `admin` |
+| Password | `login123` |
 
-- **User ID:** `admin`
-- **Password:** `login123`
+These credentials are intended only for the isolated hackathon demonstration environment. They must not be reused as production credentials.
 
-*(Disable `ENABLE_DEMO_MODE=false` before any non-demo or production deployment.)*
+## Testing and Verification
 
----
+The latest recorded local verification reported:
 
-## Verified Test Results
+| Test | Result |
+|---|---|
+| Backend automated tests | 65 passed |
+| Frontend production build | Passed |
+| Authentication and logout | Verified |
+| Dataset upload | Verified |
+| Dataset validation | Verified |
+| ML model training | Verified |
+| Fraud analysis and alerts | Verified |
+| Account graph analysis | Verified |
+| SHAP explanations | Verified |
+| Investigation Assistant fallback | Verified |
+| Dataset and model persistence after backend restart | Verified |
 
-- **Backend Test Suite (`backend/.venv/bin/pytest backend/tests -q`):** **65 passed** (`4 warnings`, `22.08s`).
-- **Frontend Production Build (`npm --prefix frontend run build`):** **Passed** (`43 modules transformed`, built in `663ms`).
-
----
+**Note:** Public deployment and live browser interaction should be independently verified before being considered complete.
 
 ## Future Scope
 
-- PostgreSQL/SQLite persistence and distributed job queue (Celery/RQ) for multi-worker deployments
-- HTTPS/TLS reverse proxy and Nginx `/api` proxy configuration for unified container hosting
-- Streaming transaction ingestion and real-time webhook alerting
-- Role-based access control expansion and centralized audit log shipping
+- Real-time transaction stream monitoring.
+- Advanced graph neural network models.
+- Temporal fraud pattern detection.
+- More sophisticated model monitoring and drift detection.
+- Investigator case management enhancements.
+- Integration with external financial intelligence systems.
+- Scalable cloud deployment.
+
+## Repository
+
+GitHub:
+
+[https://github.com/sanjaysivakumar18/FinTrace](https://github.com/sanjaysivakumar18/FinTrace)
+
+## Conclusion
+
+FinTrace aims to make financial fraud investigation more adaptable, explainable and evidence-driven.
+
+By combining Machine Learning, Graph Intelligence and Explainable AI in one platform, it helps investigators move beyond isolated transaction flags towards understanding suspicious financial behaviour and connected account networks.
+
+**FinTrace — Detect. Investigate. Explain.**
 
 ---
 
-## Project Information
-
-- **Project Name:** FinTrace
-- **Track / Event:** SNAPDRAGON 2026 Global Hackathon
-- **Repository:** https://github.com/sanjaysivakumar18/FinTrace.git
-
----
-
-## Security Limitations
-
-- Designed for **local loopback operation (`127.0.0.1`)**, not direct public internet exposure without TLS, rate limiting, and persistent database/object storage.
-- PaySim is a synthetic dataset: high ML metrics on PaySim reflect synthetic full-balance-drain rules (`amount == oldbalanceOrg`) and do not guarantee real-world fraud detection performance.
+*Developed as a hackathon project for SNAPDRAGON 2026.*
