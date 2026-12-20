@@ -1,5 +1,6 @@
 """Environment-driven application configuration for FraudMind."""
 
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -34,7 +35,9 @@ class Settings(BaseSettings):
 
     # Security (required in production; never hardcoded)
     secret_key: str = ""
-    cors_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
+    cors_origins: str = (
+        "http://127.0.0.1:5173,http://localhost:5173,https://frontend-ten-lac-14.vercel.app"
+    )
 
     # Future-phase connection settings (not connected in Phase 1)
     database_url: str = ""
@@ -74,7 +77,21 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+        raw = (self.cors_origins or "").strip()
+        if not raw:
+            return []
+        if raw.startswith("["):
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, list):
+                    return [str(o).strip().strip("'\"").rstrip("/") for o in parsed if str(o).strip()]
+            except json.JSONDecodeError:
+                pass
+        return [
+            origin.strip().strip("'\"").rstrip("/")
+            for origin in raw.split(",")
+            if origin.strip().strip("'\"")
+        ]
 
     def validate_runtime(self) -> None:
         """Validate stricter configuration constraints required in production."""

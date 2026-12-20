@@ -42,3 +42,33 @@ def test_ollama_rejects_non_loopback_url() -> None:
     with pytest.raises(ValueError, match="loopback"):
         Settings(ollama_base_url="http://0.0.0.0:11434")
 
+
+def test_cors_origins_normalization_and_preflight_login() -> None:
+    settings = Settings(
+        app_env="production",
+        secret_key="test-only-not-a-real-secret",
+        cors_origins=' "https://frontend-ten-lac-14.vercel.app/" , http://localhost:5173 ',
+    )
+    assert settings.cors_origin_list == [
+        "https://frontend-ten-lac-14.vercel.app",
+        "http://localhost:5173",
+    ]
+
+    app = create_app(settings)
+    client = TestClient(app)
+
+    preflight = client.options(
+        "/api/v1/auth/login",
+        headers={
+            "Origin": "https://frontend-ten-lac-14.vercel.app",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "Authorization, Content-Type",
+        },
+    )
+
+    assert preflight.status_code == 200
+    assert preflight.headers.get("access-control-allow-origin") == "https://frontend-ten-lac-14.vercel.app"
+    allow_headers = (preflight.headers.get("access-control-allow-headers") or "").lower()
+    assert "authorization" in allow_headers
+    assert "content-type" in allow_headers
+
