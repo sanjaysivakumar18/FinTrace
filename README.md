@@ -1,75 +1,87 @@
 # FinTrace
-### AI-Powered Financial Fraud Intelligence & Investigation Platform
+### Adaptive Financial Fraud Intelligence & Investigation Platform
 
 <p align="center">
-  <strong>Detect. Investigate. Explain.</strong>
+  <strong>DETECT. INVESTIGATE. EXPLAIN.</strong>
 </p>
 
 <p align="center">
-  A privacy-first, dataset-independent platform combining Machine Learning, Graph Intelligence and Explainable AI to identify suspicious financial transactions and support fraud investigations.
+  <a href="https://drive.google.com/file/d/1rGVsa_Trc2nDur9B-Z38tQowBpaZJmDs/view?usp=drivesdk">
+    <strong>📊 VIEW PROJECT PRESENTATION</strong>
+  </a>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" alt="Python 3.11"/>
+  A unified platform combining Machine Learning, Graph Intelligence and Explainable AI to transform heterogeneous financial transaction data into actionable investigation insights.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11-blue?logo=python" alt="Python"/>
   <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" alt="FastAPI"/>
   <img src="https://img.shields.io/badge/React-Frontend-61DAFB?logo=react" alt="React"/>
-  <img src="https://img.shields.io/badge/Machine%20Learning-Enabled-orange" alt="Machine Learning"/>
+  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange" alt="Machine Learning"/>
   <img src="https://img.shields.io/badge/Explainable%20AI-SHAP-purple" alt="Explainable AI"/>
+  <img src="https://img.shields.io/badge/Graph%20Intelligence-NetworkX-green" alt="Graph Intelligence"/>
 </p>
 
 ---
 
-## Project Overview
+## 1. Project Overview
 
-Financial fraud is becoming increasingly complex, with suspicious activities often distributed across multiple transactions, accounts and interconnected networks.
+Financial fraud is becoming increasingly sophisticated. Suspicious activities are no longer limited to individual transactions; they can involve multiple interconnected accounts, unusual transaction patterns and complex networks of financial relationships.
 
-Traditional fraud detection systems frequently depend on fixed schemas, predefined rules and isolated transaction-level analysis. These approaches can struggle when datasets change or fraud patterns become more sophisticated.
+Conventional fraud detection systems often depend on fixed dataset structures, predefined rules and isolated transaction-level analysis. These limitations make it difficult to adapt to unfamiliar datasets and uncover complex suspicious activities.
 
-**FinTrace** addresses this challenge through an integrated fraud intelligence and investigation platform.
+**FinTrace** is an adaptive financial fraud intelligence and investigation platform designed to address these challenges.
 
-It combines:
+It transforms heterogeneous financial transaction datasets into structured intelligence by integrating:
 
-- Machine Learning for transaction-level risk prediction.
-- Unsupervised learning for anomaly detection.
-- Graph intelligence for identifying suspicious account relationships.
-- Explainable AI for understanding model predictions.
-- Interactive investigation tools for analysts.
+- Automated dataset schema inspection and adaptation.
+- Supervised and unsupervised Machine Learning.
+- Graph-based account relationship analysis.
+- SHAP-based model explainability.
+- Interactive investigation and alert management.
 
-FinTrace is designed to adapt to different financial transaction datasets through automatic schema inspection and configurable field mapping.
+Rather than simply flagging transactions, FinTrace helps investigators understand suspicious activity through transaction evidence, model predictions and connected account relationships.
 
-## Problem Statement
+## 2. Problem Statement
 
-Financial institutions face several challenges:
+Financial institutions and fraud investigation teams face several challenges:
 
-1. Financial transaction datasets have different schemas and structures.
-2. Traditional rule-based systems can miss complex suspicious patterns.
-3. Fraud activities can involve multiple interconnected accounts.
-4. Machine Learning predictions are difficult to trust without explanations.
-5. Investigators need a unified platform to analyse transactions, accounts and relationships.
+1. **Dataset Diversity:** Financial datasets come in different formats, schemas and naming conventions.
+2. **Evolving Fraud Patterns:** Fixed rules may fail to identify previously unseen suspicious behaviour.
+3. **Disconnected Analysis:** Individual transaction analysis can overlook suspicious relationships between accounts.
+4. **Lack of Explainability:** Predictions without understandable evidence are difficult to trust.
+5. **Investigation Complexity:** Analysts often need multiple tools to connect transactions, accounts and risk indicators.
 
-## Our Solution
+## 3. Proposed Solution
 
-FinTrace provides a unified intelligence dashboard that transforms raw financial transaction datasets into actionable investigation insights.
+FinTrace provides an integrated investigation environment that converts raw financial transaction data into actionable intelligence.
 
-Users can upload transaction datasets, automatically inspect their structure, map fields, validate data, train compatible models and run fraud analysis.
+Users can upload datasets, inspect their schemas, configure field mappings, validate data, train compatible models and perform fraud analysis.
 
-The platform combines transaction-level ML predictions with graph-based suspicious activity indicators and explainability to support evidence-driven investigations.
+The platform combines ML-based transaction risk prediction with unsupervised anomaly detection and graph-based relationship analysis.
 
-## Key Features
+Investigators can then explore prioritised alerts, inspect account networks and examine feature contributions to understand why a transaction was flagged.
 
-### 1. Dataset-Independent Processing
+## 4. Key Features
 
-- Supports CSV, TSV, Parquet, JSON and JSONL uploads.
+### 4.1 Dataset-Independent Architecture
+
+FinTrace is designed to work with different financial transaction dataset structures.
+
+- Supports CSV, TSV, Parquet, JSON and JSONL.
 - Automatic schema inspection.
 - Suggested field mappings.
 - Custom JSON mapping configuration.
 - Dataset validation and preprocessing.
-- Feature engineering and canonical transaction representation.
+- Feature engineering.
+- Canonical transaction representation.
 - Persistent dataset-specific configurations.
 
-### 2. Machine Learning Intelligence
+### 4.2 Machine Learning Engine
 
-FinTrace supports multiple supervised and unsupervised approaches.
+FinTrace integrates supervised and unsupervised learning approaches for transaction analysis.
 
 **Supervised models**
 - Logistic Regression
@@ -81,7 +93,7 @@ FinTrace supports multiple supervised and unsupervised approaches.
 - Isolation Forest
 - Robust Z-Score baseline
 
-Evaluation metrics include:
+Model evaluation includes:
 
 - Precision
 - Recall
@@ -91,94 +103,103 @@ Evaluation metrics include:
 - Confusion Matrix
 - Optional probability calibration
 
-The platform supports model training and analysis workflows for uploaded datasets.
+The platform supports dataset-specific model training and analysis workflows.
 
-### 3. Graph Intelligence
+### 4.3 Graph Intelligence
 
-FinTrace analyses relationships between accounts and transactions to identify potentially suspicious network behaviour.
+Financial fraud can involve multiple accounts connected through suspicious transaction relationships.
 
-Graph indicators include:
+FinTrace uses graph-based analysis to examine these relationships and identify potentially unusual network behaviour.
 
-- High-frequency transfers
-- Unusually high transaction volume
-- High counterparty connectivity
-- Concentrated transaction flow
-- Potential circular flow
-- Unusual connected groups
+Implemented graph indicators include:
 
-The interactive account network supports:
+- High-frequency transfers.
+- Unusually high transaction volume.
+- High counterparty connectivity.
+- Concentrated transaction flow.
+- Potential circular flow.
+- Unusual connected groups.
 
-- Zoom and pan
-- Node dragging
-- Account search
-- Node filtering
-- Suspicious edge highlighting
-- Cluster exploration
-- Account detail inspection
-- Focus and fullscreen modes
+**Interactive account network capabilities:**
 
-Graph indicators are investigative signals, not automatic proof of fraud.
+- Zoom and pan.
+- Drag and explore nodes.
+- Account search.
+- Node and relationship filtering.
+- Suspicious edge highlighting.
+- Connected cluster exploration.
+- Account detail inspection.
+- Focus and fullscreen modes.
 
-### 4. Explainable AI
+Graph indicators are investigative signals and do not independently establish that an account is fraudulent.
 
-FinTrace integrates SHAP-based explanations to help investigators understand model predictions.
+### 4.4 Explainable AI
+
+FinTrace integrates SHAP-based explanations to make ML predictions more understandable.
 
 Capabilities include:
 
-- Feature contribution analysis
-- Prediction explanations
-- Risk breakdown
-- Transaction-level investigation insights
-- Graph evidence alongside ML evidence
+- Feature contribution analysis.
+- Transaction-level prediction explanations.
+- Risk breakdown.
+- Model evidence inspection.
+- Combined ML and graph investigation insights.
 
-### 5. Fraud Investigation Dashboard
+This helps investigators understand the factors contributing to a model's prediction instead of relying only on a risk score.
 
-The dashboard provides:
+### 4.5 Interactive Investigation Dashboard
 
-- Total transaction statistics
-- Risk distribution
-- Model status
-- Suspicious activity indicators
-- Priority alerts
-- Dataset selection
-- Interactive account network
+The dashboard provides a unified view of financial intelligence.
 
-### 6. Alerts and Transaction Investigation
+It includes:
+
+- Transaction statistics.
+- Risk distribution.
+- Model status.
+- Graph indicators.
+- Priority alerts.
+- Dataset selection.
+- Interactive account network.
+
+### 4.6 Alerts and Transaction Investigation
 
 Investigators can:
 
 - Browse prioritised alerts.
 - Filter and paginate alert records.
-- Inspect transaction-level details.
+- Inspect transaction details.
 - View ML prediction information.
-- Review anomaly metrics.
-- Explore SHAP explanations.
-- Examine graph evidence.
+- Examine anomaly metrics.
+- Review SHAP explanations.
+- Explore graph-based evidence.
 
-### 7. Investigation Assistant
+### 4.7 Investigation Assistant
 
-An optional investigation assistant helps users explore evidence and ask questions about selected datasets.
+FinTrace includes an optional Investigation Assistant for exploring dataset-backed evidence.
 
-It supports local Ollama integration when available.
+- Local Ollama integration when available.
+- Context-aware suggested questions.
+- Evidence references.
+- Deterministic evidence-based fallback when Ollama is unavailable.
 
-When Ollama is unavailable, FinTrace provides a deterministic evidence-based fallback. The fallback is clearly identified and is not presented as an LLM-generated response.
+The fallback is explicitly identified and is not represented as an LLM-generated response.
 
-### 8. Security and Privacy
+### 4.8 Security and Privacy
 
-- Password hashing using salted scrypt.
+- Salted scrypt password hashing.
 - Opaque session tokens.
 - Dataset ownership and access isolation.
 - Upload validation.
 - Path traversal protection.
-- Controlled local AI integration.
 - Environment-based configuration.
+- Controlled local AI integration.
 
-## System Architecture
+## 5. System Architecture
 
 ```mermaid
 flowchart TD
     A[Financial Transaction Dataset] --> B[Dataset Upload]
-    B --> C[Schema Inspection]
+    B --> C[Automatic Schema Inspection]
     C --> D[Field Mapping]
     D --> E[Validation and Preprocessing]
     E --> F[Feature Engineering]
@@ -197,68 +218,107 @@ flowchart TD
     L --> M[FastAPI Backend]
     M --> N[React Dashboard]
 
-    N --> O[Alerts]
+    N --> O[Priority Alerts]
     N --> P[Transaction Investigation]
     N --> Q[Interactive Account Network]
     N --> R[Investigation Assistant]
 ```
 
-## Technology Stack
+## 6. Application Workflow
 
-| Component | Technologies |
+| Step | Process | Description |
+|---|---|---|
+| 01 | Upload | Import financial transaction datasets. |
+| 02 | Inspect | Automatically inspect dataset structure and fields. |
+| 03 | Map | Map dataset columns to the canonical transaction schema. |
+| 04 | Validate | Check data quality and compatibility. |
+| 05 | Train | Train compatible Machine Learning models. |
+| 06 | Analyse | Generate transaction predictions and graph indicators. |
+| 07 | Investigate | Explore alerts, transactions and account networks. |
+| 08 | Explain | Examine model explanations and supporting evidence. |
+
+## 7. Technology Stack
+
+| Category | Technologies |
 |---|---|
-| Frontend | React, Vite, JavaScript |
-| Backend | Python, FastAPI |
+| Programming Language | Python 3.11 |
+| Frontend | React, JavaScript, Vite |
+| Backend | FastAPI |
 | Machine Learning | Scikit-learn |
 | Explainable AI | SHAP |
 | Graph Intelligence | NetworkX |
 | Data Processing | Pandas, NumPy |
-| Local AI | Ollama |
-| API Communication | REST API |
+| AI Integration | Ollama |
+| API Architecture | REST APIs |
 | Containerisation | Docker |
 | Version Control | Git, GitHub |
 
-## Application Workflow
+## 8. Project Architecture
 
-1. **Upload:** The investigator uploads a financial transaction dataset.
-2. **Inspect:** FinTrace examines the dataset schema and available fields.
-3. **Map:** The system suggests mappings to its canonical transaction schema.
-4. **Validate:** Data quality and compatibility are checked.
-5. **Train:** Compatible ML models are trained using the selected dataset.
-6. **Analyse:** Transaction-level predictions and graph indicators are generated.
-7. **Investigate:** Analysts inspect alerts, transactions and account relationships.
-8. **Explain:** Model and graph evidence help investigators understand suspicious activity.
+```text
+FinTrace/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── services/
+│   │   ├── ml/
+│   │   ├── graph/
+│   │   ├── explainability/
+│   │   ├── assistant/
+│   │   └── core/
+│   ├── tests/
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── ...
+│   └── package.json
+│
+├── analysis/
+├── models/
+├── .env.example
+├── .gitignore
+├── docker-compose.yml
+└── README.md
+```
 
-## Project Presentation
+*The directory structure above is a conceptual overview. Refer to the repository for the exact implementation.*
 
-**FinTrace – Hackathon Presentation**
+## 9. Project Presentation
 
-[View Project PPT on Google Drive](https://drive.google.com/file/d/1rGVsa_Trc2nDur9B-Z38tQowBpaZJmDs/view?usp=drivesdk)
+Explore the complete FinTrace hackathon presentation:
 
-## Screenshots
+**[📊 VIEW FINTRACE PROJECT PRESENTATION](https://drive.google.com/file/d/1rGVsa_Trc2nDur9B-Z38tQowBpaZJmDs/view?usp=drivesdk)**
 
-Add actual application screenshots here after deployment.
+## 10. Application Screenshots
 
-Suggested screenshots:
+Application screenshots will be added here to demonstrate the actual working interface.
 
-- Login page
-- Main dashboard
-- Interactive account network
-- Dataset upload and mapping
-- Alerts page
-- Transaction investigation
-- SHAP explanation
+Recommended screenshots:
+
+- Main Dashboard
+- Dataset Upload and Mapping
+- Interactive Account Network
+- Alerts and Risk Analysis
+- Transaction Investigation
+- SHAP Explainability
 - Investigation Assistant
 
-Example:
+Example image references:
 
 ```markdown
 ![FinTrace Dashboard](screenshots/dashboard.png)
+
 ![Account Network](screenshots/account-network.png)
+
 ![Investigation Page](screenshots/investigation.png)
 ```
 
-## Installation and Local Setup
+## 11. Installation and Local Setup
 
 ### Prerequisites
 
@@ -266,14 +326,14 @@ Example:
 - Node.js and npm
 - Git
 
-### 1. Clone the repository
+### Step 1: Clone the repository
 
 ```bash
 git clone https://github.com/sanjaysivakumar18/FinTrace.git
 cd FinTrace
 ```
 
-### 2. Set up the backend
+### Step 2: Backend setup
 
 ```bash
 cd backend
@@ -286,11 +346,11 @@ pip install -r requirements.txt
 
 Configure environment variables using the provided `.env.example` template.
 
-### 3. Start the backend
+### Step 3: Start the backend
 
-Use the backend entry point and startup command documented in the project configuration.
+Use the actual backend application entry point and startup command documented in the repository configuration.
 
-The API is expected to be available locally at:
+The local API is expected at:
 
 ```text
 http://127.0.0.1:8000
@@ -302,7 +362,7 @@ API documentation:
 http://127.0.0.1:8000/docs
 ```
 
-### 4. Set up the frontend
+### Step 4: Frontend setup
 
 Open another terminal:
 
@@ -313,98 +373,106 @@ npm install
 npm run dev
 ```
 
-Open the local frontend URL printed by Vite, typically:
+Open the frontend URL displayed by Vite, typically:
 
 ```text
 http://127.0.0.1:5173
 ```
 
-## Docker Deployment
+## 12. Docker Deployment
 
 The project includes Docker deployment configuration.
 
-After configuring the required production environment variables and persistent storage, use:
+After configuring the required environment variables and persistent storage:
 
 ```bash
 docker compose build
 docker compose up -d
 ```
 
-Check service status:
+Check running services:
 
 ```bash
 docker compose ps
 ```
 
-View logs:
+View service logs:
 
 ```bash
 docker compose logs -f
 ```
 
-Stop services:
+Stop the services:
 
 ```bash
 docker compose down
 ```
 
-Refer to the deployment configuration and `.env.example` for the required settings.
+Refer to the Docker configuration and `.env.example` for deployment-specific settings.
 
-## Hackathon Judge Access
+## 13. Hackathon Demo Access
 
-**Demo login credentials**
+**Judge Demo Credentials**
 
 | Field | Value |
 |---|---|
 | Username | `admin` |
 | Password | `login123` |
 
-These credentials are intended only for the isolated hackathon demonstration environment. They must not be reused as production credentials.
+These credentials are intended exclusively for the isolated hackathon demonstration environment. They must not be reused for production deployment.
 
-## Testing and Verification
+## 14. Testing and Verification
 
 The latest recorded local verification reported:
 
-| Test | Result |
+| Verification | Result |
 |---|---|
 | Backend automated tests | 65 passed |
 | Frontend production build | Passed |
 | Authentication and logout | Verified |
 | Dataset upload | Verified |
+| Automatic schema mapping | Verified |
 | Dataset validation | Verified |
 | ML model training | Verified |
-| Fraud analysis and alerts | Verified |
+| Transaction analysis | Verified |
+| Alerts generation | Verified |
 | Account graph analysis | Verified |
 | SHAP explanations | Verified |
 | Investigation Assistant fallback | Verified |
 | Dataset and model persistence after backend restart | Verified |
 
-**Note:** Public deployment and live browser interaction should be independently verified before being considered complete.
+*These results describe the recorded local verification. Public deployment and live browser interaction require separate verification.*
 
-## Future Scope
+## 15. Future Scope
 
-- Real-time transaction stream monitoring.
+- Real-time transaction monitoring.
 - Advanced graph neural network models.
 - Temporal fraud pattern detection.
-- More sophisticated model monitoring and drift detection.
-- Investigator case management enhancements.
+- Model drift monitoring.
+- Enhanced investigator case management.
 - Integration with external financial intelligence systems.
 - Scalable cloud deployment.
 
-## Repository
+## 16. Repository
 
-GitHub:
+**GitHub Repository:**
 
 [https://github.com/sanjaysivakumar18/FinTrace](https://github.com/sanjaysivakumar18/FinTrace)
 
-## Conclusion
+## 17. Conclusion
 
-FinTrace aims to make financial fraud investigation more adaptable, explainable and evidence-driven.
+FinTrace aims to move financial fraud analysis beyond isolated transaction-level detection.
 
-By combining Machine Learning, Graph Intelligence and Explainable AI in one platform, it helps investigators move beyond isolated transaction flags towards understanding suspicious financial behaviour and connected account networks.
+By combining adaptive dataset processing, Machine Learning, graph-based relationship intelligence and explainable investigation, it provides a unified environment for identifying suspicious patterns and examining the evidence behind them.
 
-**FinTrace — Detect. Investigate. Explain.**
+Its focus is not simply on detecting anomalies, but on helping investigators understand the relationships, patterns and contributing factors behind potentially suspicious financial activity.
 
 ---
 
-*Developed as a hackathon project for SNAPDRAGON 2026.*
+<p align="center">
+  <strong>FINTRACE</strong>
+  <br/>
+  Detect. Investigate. Explain.
+  <br/><br/>
+  <em>Developed for SNAPDRAGON 2026</em>
+</p>
