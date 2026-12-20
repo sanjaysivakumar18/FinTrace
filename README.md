@@ -6,6 +6,12 @@
 </p>
 
 <p align="center">
+  <a href="https://frontend-ten-lac-14.vercel.app/">
+    <strong>🚀 OPEN LIVE APPLICATION</strong>
+  </a>
+</p>
+
+<p align="center">
   <a href="https://drive.google.com/file/d/1rGVsa_Trc2nDur9B-Z38tQowBpaZJmDs/view?usp=drivesdk">
     <strong>📊 VIEW PROJECT PRESENTATION</strong>
   </a>
@@ -84,12 +90,14 @@ FinTrace is designed to work with different financial transaction dataset struct
 FinTrace integrates supervised and unsupervised learning approaches for transaction analysis.
 
 **Supervised models**
+
 - Logistic Regression
 - Random Forest
 - HistGradientBoosting
 - Dummy baseline
 
 **Unsupervised models**
+
 - Isolation Forest
 - Robust Z-Score baseline
 
@@ -296,7 +304,7 @@ Explore the complete FinTrace hackathon presentation:
 
 ## 10. Application Screenshots
 
-Application screenshots will be added here to demonstrate the actual working interface.
+Application screenshots can be added here to demonstrate the actual working interface.
 
 Recommended screenshots:
 
@@ -427,7 +435,7 @@ The latest recorded local verification reported:
 
 | Verification | Result |
 |---|---|
-| Backend automated tests | 65 passed |
+| Backend automated tests | 66 passed |
 | Frontend production build | Passed |
 | Authentication and logout | Verified |
 | Dataset upload | Verified |
@@ -439,9 +447,8 @@ The latest recorded local verification reported:
 | Account graph analysis | Verified |
 | SHAP explanations | Verified |
 | Investigation Assistant fallback | Verified |
-| Dataset and model persistence after backend restart | Verified |
 
-*These results describe the recorded local verification. Public deployment and live browser interaction require separate verification.*
+*These results describe local verification. Public deployment and live browser interaction require separate verification.*
 
 ## 15. Future Scope
 
@@ -453,11 +460,19 @@ The latest recorded local verification reported:
 - Integration with external financial intelligence systems.
 - Scalable cloud deployment.
 
-## 16. Repository
+## 16. Repository and Live Application
 
 **GitHub Repository:**
 
 [https://github.com/sanjaysivakumar18/FinTrace](https://github.com/sanjaysivakumar18/FinTrace)
+
+**Live Application:**
+
+[https://frontend-ten-lac-14.vercel.app/](https://frontend-ten-lac-14.vercel.app/)
+
+**Project Presentation:**
+
+[View FinTrace Presentation](https://drive.google.com/file/d/1rGVsa_Trc2nDur9B-Z38tQowBpaZJmDs/view?usp=drivesdk)
 
 ## 17. Conclusion
 
