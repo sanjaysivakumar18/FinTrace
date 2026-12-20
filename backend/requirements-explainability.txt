@@ -1,0 +1,5 @@
+# Explainability dependencies (Phase 5).
+# Kept separate from backend/requirements.txt, requirements-data.txt, and requirements-ml.txt.
+-r requirements-ml.txt
+shap>=0.46.0,<1.0.0
+

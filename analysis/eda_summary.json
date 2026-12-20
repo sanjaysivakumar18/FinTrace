@@ -1,0 +1,83 @@
+{
+  "dataset_name": "paysim",
+  "adapter_name": "paysim",
+  "raw_dataset_path": "/Users/sanjaysivakumar/Desktop/Snapdragon /data/raw/PS_20174392719_1491204439457_log.csv",
+  "sampled_nrows": null,
+  "total_rows": 6362620,
+  "capabilities": {
+    "dataset_name": "paysim",
+    "adapter_name": "paysim",
+    "row_count": 6362620,
+    "time_unit": "hour",
+    "amount_unit": "local_currency_unspecified",
+    "default_currency": null,
+    "has_currency_column": false,
+    "has_timestamp": false,
+    "has_time_step": true,
+    "has_transaction_type": true,
+    "has_origin_account": true,
+    "has_destination_account": true,
+    "origin_account_coverage": 1.0,
+    "destination_account_coverage": 1.0,
+    "min_graph_id_coverage": 0.5,
+    "has_pre_tx_origin_balance": true,
+    "has_pre_tx_destination_balance": true,
+    "has_fraud_label": true,
+    "fraud_label_distinct_values": [
+      0,
+      1
+    ],
+    "allow_negative_amount": false,
+    "can_build_origin_history": true,
+    "can_build_destination_history": true,
+    "can_run_graph_analysis": true,
+    "can_run_profiling": true,
+    "can_run_supervised_fraud_detection": true,
+    "can_run_unlabeled_anomaly_detection": true,
+    "recommended_mode": "supervised_fraud_detection",
+    "quarantined_leakage_columns": [
+      "fraud_label",
+      "post_tx_destination_balance",
+      "post_tx_origin_balance",
+      "rule_flag"
+    ],
+    "extra_feature_columns": [],
+    "notes": []
+  },
+  "fraud_rows": 8213,
+  "fraud_rate_pct": 0.129082,
+  "rule_flag_rows": 16,
+  "amount_unit": "local_currency_unspecified",
+  "default_currency": null,
+  "amount_summary": {
+    "min": 0.0,
+    "median": 74871.94,
+    "p95": 518634.19649999996,
+    "max": 92445516.64
+  },
+  "validation_report": {
+    "dataset_name": "paysim",
+    "adapter_name": "paysim",
+    "row_count": 6362620,
+    "column_count": 14,
+    "missing_required_columns": [],
+    "missing_values": {},
+    "non_numeric_values": {},
+    "invalid_timestamp_rows": 0,
+    "exact_duplicate_rows": 0,
+    "invalid_transaction_types": {},
+    "negative_amount_rows": 0,
+    "allow_negative_amount": false,
+    "zero_amount_rows": 16,
+    "negative_balance_rows": {},
+    "invalid_label_values": {},
+    "origin_account_coverage": 1.0,
+    "destination_account_coverage": 1.0,
+    "can_run_graph_analysis": true,
+    "is_valid": true,
+    "errors": [],
+    "warnings": [
+      "Column 'amount' has 16 zero-value row(s)."
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "dataset_name": "example_custom_transactions",
+  "confirmed": false,
+  "description": "Template only. Review every field, set confirmed=true, and confirm currency/units before running the pipeline.",
+  "time_unit": "timestamp",
+  "amount_unit": "major_unit",
+  "default_currency": "USD",
+  "allow_negative_amount": false,
+  "min_graph_id_coverage": 0.5,
+  "allowed_transaction_types": null,
+  "column_map": {
+    "transaction_id": "tx_id",
+    "timestamp": "event_time",
+    "amount": "tx_amount",
+    "currency": "currency_code",
+    "transaction_type": "tx_type",
+    "origin_account_id": "sender_id",
+    "destination_account_id": "recipient_id",
+    "fraud_label": "is_fraud"
+  },
+  "explicit_extra_features": [],
+  "explicit_leakage_exclusions": []
+}
+

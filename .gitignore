@@ -1,0 +1,70 @@
+# Operating System
+.DS_Store
+Thumbs.db
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment & Secrets (keep .env.example files tracked)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual Environments
+.venv/
+venv/
+env/
+backend/.venv/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local databases & artifacts (future phases)
+*.db
+*.sqlite
+*.sqlite3
+
+# Local data files & raw/processed datasets (never commit datasets to Git)
+data/
+*.csv
+*.parquet
+*.zip
+*.tsv
+*.feather
+
+# Allow small synthetic CSV fixtures explicitly placed under backend/tests/fixtures/
+!backend/tests/fixtures/
+!backend/tests/fixtures/*.csv
+
+# ML models & artifacts (future phases)
+models/
+*.pt
+*.pth
+*.onnx
+*.pkl
+*.joblib
+*.gguf
+*.bin
+

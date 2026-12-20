@@ -1,0 +1,106 @@
+"""Data processing module for FraudMind Phase 2 (canonical & PaySim pipelines)."""
+
+from app.data_processing.adapters import (
+    DatasetAdapter,
+    GenericConfigAdapter,
+    PaySimAdapter,
+    get_adapter,
+    get_paysim_mapping_config,
+    list_registered_adapters,
+    register_adapter,
+)
+from app.data_processing.canonical_schema import (
+    ALL_CANONICAL_COLUMNS,
+    CANONICAL_REQUIRED_COLUMNS,
+    DEFAULT_MIN_GRAPH_ID_COVERAGE,
+    QUARANTINED_CANONICAL_COLUMNS,
+    CanonicalDataset,
+    DatasetCapabilities,
+    compute_capabilities,
+)
+from app.data_processing.data_cleaner import (
+    CleaningSummary,
+    clean_canonical,
+    clean_dataset,
+)
+from app.data_processing.data_validation import (
+    CanonicalValidationReport,
+    ValidationReport,
+    validate_canonical,
+    validate_dataset,
+)
+from app.data_processing.dataset_loader import (
+    DEFAULT_RAW_DATASET_PATH,
+    REQUIRED_RAW_COLUMNS,
+    SUPPORTED_TABULAR_EXTENSIONS,
+    DatasetNotFoundError,
+    compute_sha256,
+    load_processed_parquet,
+    load_raw_dataset,
+    load_tabular_file,
+)
+from app.data_processing.feature_engineering import (
+    EXCLUDED_LEAKAGE_COLUMNS,
+    IDENTIFIER_COLUMNS,
+    TARGET_COLUMN,
+    build_canonical_feature_matrix,
+    build_feature_matrix,
+    engineer_canonical_features,
+    engineer_features,
+    get_canonical_predictive_columns,
+    get_predictive_feature_columns,
+)
+from app.data_processing.mapping_config import DatasetMappingConfig, load_mapping_config
+from app.data_processing.schema_inspector import (
+    ColumnProfile,
+    SchemaInspectionReport,
+    SuggestedMapping,
+    inspect_dataset_schema,
+)
+
+__all__ = [
+    "ALL_CANONICAL_COLUMNS",
+    "CANONICAL_REQUIRED_COLUMNS",
+    "CanonicalDataset",
+    "CanonicalValidationReport",
+    "CleaningSummary",
+    "ColumnProfile",
+    "DEFAULT_MIN_GRAPH_ID_COVERAGE",
+    "DEFAULT_RAW_DATASET_PATH",
+    "DatasetAdapter",
+    "DatasetCapabilities",
+    "DatasetMappingConfig",
+    "DatasetNotFoundError",
+    "EXCLUDED_LEAKAGE_COLUMNS",
+    "GenericConfigAdapter",
+    "IDENTIFIER_COLUMNS",
+    "PaySimAdapter",
+    "QUARANTINED_CANONICAL_COLUMNS",
+    "REQUIRED_RAW_COLUMNS",
+    "SUPPORTED_TABULAR_EXTENSIONS",
+    "SchemaInspectionReport",
+    "SuggestedMapping",
+    "TARGET_COLUMN",
+    "ValidationReport",
+    "build_canonical_feature_matrix",
+    "build_feature_matrix",
+    "clean_canonical",
+    "clean_dataset",
+    "compute_capabilities",
+    "compute_sha256",
+    "engineer_canonical_features",
+    "engineer_features",
+    "get_adapter",
+    "get_canonical_predictive_columns",
+    "get_paysim_mapping_config",
+    "get_predictive_feature_columns",
+    "inspect_dataset_schema",
+    "list_registered_adapters",
+    "load_mapping_config",
+    "load_processed_parquet",
+    "load_raw_dataset",
+    "load_tabular_file",
+    "register_adapter",
+    "validate_canonical",
+    "validate_dataset",
+]

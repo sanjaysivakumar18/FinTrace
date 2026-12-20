@@ -1,0 +1,2 @@
+"""FraudMind backend application package."""
+

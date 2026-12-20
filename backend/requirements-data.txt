@@ -1,0 +1,8 @@
+# Data engineering and exploratory analysis dependencies (Phase 2).
+# Kept separate from backend/requirements.txt so the API runtime stays minimal.
+-r requirements.txt
+numpy>=2.0.0,<3.0.0
+pandas>=2.2.0,<3.0.0
+pyarrow>=17.0.0,<25.0.0
+matplotlib>=3.9.0,<4.0.0
+
