@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import {
+  API_BASE_URL,
   fetchCurrentUser,
   fetchStatus,
   getSessionToken,
@@ -275,7 +276,7 @@ function App() {
         <main className="content">
           {backendOnline === false && (
             <div className="banner error">
-              Backend API unreachable. Start the server on <span className="code-inline">127.0.0.1:8000</span>.
+              Backend API unreachable{API_BASE_URL ? <> (<span className="code-inline">{API_BASE_URL}</span>)</> : ""}. Verify the backend service is running and reachable.
             </div>
           )}
 
