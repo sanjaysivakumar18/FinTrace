@@ -83,6 +83,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             allow_headers=["Authorization", "Content-Type", "Accept", "X-Session-Token"],
         )
 
+    @application.get("/", include_in_schema=False)
+    def root_health() -> dict[str, str]:
+        return {"status": "ok", "service": resolved_settings.app_name}
+
     application.include_router(api_router, prefix=resolved_settings.api_v1_prefix)
     return application
 
